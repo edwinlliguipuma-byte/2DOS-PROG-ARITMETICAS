@@ -1,0 +1,1807 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semana: Progresiones Aritméticas | U.E. Dr. Enrique Noboa</title>
+<style>
+  :root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #ec4899;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #06b6d4;
+    --dark: #1e293b;
+    --light: #f8fafc;
+    --gray: #64748b;
+    --border: #e2e8f0;
+    --shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.05);
+    --gradient: linear-gradient(135deg, #6366f1 0%, #ec4899 100%);
+    --gradient-2: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%);
+    color: var(--dark);
+    line-height: 1.7;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--gradient);
+    color: white;
+    padding: 40px 30px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    animation: pulse 8s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+  }
+
+  .header-content { position: relative; z-index: 1; }
+
+  .institution {
+    font-size: 0.9rem;
+    opacity: 0.95;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .header h1 {
+    font-size: 2.5rem;
+    margin: 10px 0;
+    font-weight: 800;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+  }
+
+  .header .subtitle {
+    font-size: 1.1rem;
+    opacity: 0.95;
+    margin-top: 10px;
+  }
+
+  .badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.4);
+  }
+
+  /* NAVEGACIÓN */
+  .tabs {
+    display: flex;
+    background: white;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+
+  .tab {
+    flex: 1;
+    min-width: 140px;
+    padding: 16px 18px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--gray);
+    transition: all 0.3s;
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .tab:hover { background: #f1f5f9; color: var(--primary); }
+
+  .tab.active {
+    color: var(--primary);
+    background: #eef2ff;
+  }
+
+  .tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient);
+    border-radius: 3px 3px 0 0;
+  }
+
+  .tab-icon { margin-right: 8px; font-size: 1.1rem; }
+
+  /* CONTENIDO */
+  .content { padding: 40px 30px; }
+  .tab-content { display: none; animation: fadeIn 0.5s; }
+  .tab-content.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-title {
+    font-size: 1.9rem;
+    color: var(--dark);
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 4px solid;
+    border-image: var(--gradient) 1;
+    display: inline-block;
+  }
+
+  .section-subtitle {
+    font-size: 1.3rem;
+    color: var(--primary-dark);
+    margin: 25px 0 15px;
+    font-weight: 700;
+  }
+
+  /* TARJETAS ESPECIALES */
+  .intro-card {
+    background: linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-left: 5px solid var(--primary);
+  }
+
+  .intro-card h3 {
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    font-size: 1.3rem;
+  }
+
+  .analogia-card {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    border-left: 5px solid var(--accent);
+  }
+
+  .analogia-card h4 {
+    color: #92400e;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+
+  .glosario-card {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    border-left: 5px solid var(--success);
+  }
+
+  .glosario-card h4 {
+    color: #065f46;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+  }
+
+  /* TEORÍA */
+  .theory-box {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--primary);
+  }
+
+  .theory-box h4 {
+    color: var(--primary-dark);
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+  }
+
+  /* FÓRMULAS */
+  .formula-box {
+    background: var(--dark);
+    color: white;
+    padding: 25px 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    text-align: center;
+    font-size: 1.3rem;
+    font-family: 'Cambria Math', 'Times New Roman', serif;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .formula-box::before {
+    content: '∑';
+    position: absolute;
+    font-size: 12rem;
+    opacity: 0.05;
+    right: 20px;
+    top: -40px;
+    font-weight: bold;
+  }
+
+  .formula-box .formula {
+    position: relative;
+    z-index: 1;
+    letter-spacing: 1px;
+    line-height: 2.2;
+  }
+
+  .formula-note {
+    font-size: 0.9rem;
+    opacity: 0.85;
+    margin-top: 10px;
+    font-family: 'Segoe UI', sans-serif;
+  }
+
+  /* FRACCIONES Y MATEMÁTICAS */
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    vertical-align: middle;
+    text-align: center;
+    margin: 0 5px;
+    line-height: 1;
+  }
+  .frac .num {
+    border-bottom: 2px solid currentColor;
+    padding: 0 6px 3px;
+    line-height: 1.2;
+  }
+  .frac .den {
+    padding: 3px 6px 0;
+    line-height: 1.2;
+  }
+  .frac-sm {
+    font-size: 0.85em;
+    margin: 0 2px;
+  }
+  .frac-sm .num { padding: 0 4px 2px; }
+  .frac-sm .den { padding: 2px 4px 0; }
+
+  /* FORMULARIO */
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: var(--dark);
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: inherit;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+  }
+
+  /* BOTONES */
+  .btn {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: var(--gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+  }
+
+  .btn-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+  }
+
+  /* EJEMPLOS */
+  .example {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--success);
+  }
+
+  .example-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 10px;
+  }
+
+  .example-number {
+    background: var(--gradient);
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  .example-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  .example-problem {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    padding: 18px;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    text-align: center;
+    margin: 15px 0;
+    font-family: 'Cambria Math', serif;
+    border: 2px dashed var(--accent);
+    line-height: 1.8;
+    color: #92400e;
+  }
+
+  .step {
+    display: flex;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .step-number {
+    background: var(--gradient);
+    color: white;
+    min-width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    font-weight: bold;
+  }
+
+  .step-content { flex: 1; }
+
+  .step-math {
+    background: #eef2ff;
+    padding: 12px 18px;
+    border-radius: 8px;
+    margin-top: 8px;
+    font-family: 'Cambria Math', serif;
+    font-size: 1.15rem;
+    color: var(--primary-dark);
+    border-left: 3px solid var(--primary);
+    line-height: 1.8;
+  }
+
+  /* TIPS Y ERRORES */
+  .tip-box {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+    border-left: 5px solid var(--info);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .tip-box .icon { font-size: 1.4rem; }
+
+  .error-box {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+    border-left: 5px solid var(--danger);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .warning-box {
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+    border-left: 5px solid var(--warning);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .success-box {
+    background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 18px 0;
+    border-left: 5px solid var(--success);
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  /* DEBER */
+  .homework-section {
+    background: white;
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+
+  .homework-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 15px 0;
+  }
+
+  .homework-item {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 12px;
+    text-align: center;
+    font-family: 'Cambria Math', serif;
+    font-size: 1rem;
+    transition: all 0.3s;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  .homework-item:hover {
+    border-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.2);
+  }
+
+  .homework-number {
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    background: var(--gradient);
+    color: white;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    font-weight: bold;
+    font-family: 'Segoe UI', sans-serif;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  }
+
+  /* EVALUACIÓN */
+  .exam-header {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    color: white;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .timer {
+    background: rgba(255,255,255,0.15);
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    border: 2px solid rgba(255,255,255,0.3);
+  }
+
+  .timer.warning {
+    background: var(--danger);
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--success);
+    width: 0%;
+    transition: width 0.5s;
+  }
+
+  .question {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    margin: 18px 0;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    border-left: 5px solid var(--primary);
+  }
+
+  .question-number {
+    display: inline-block;
+    background: var(--gradient);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+
+  .question-text {
+    font-size: 1.25rem;
+    margin: 12px 0;
+    font-family: 'Cambria Math', serif;
+    padding: 15px;
+    background: #f8fafc;
+    border-radius: 8px;
+    line-height: 1.7;
+  }
+
+  .options {
+    display: grid;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Cambria Math', serif;
+    font-size: 1.05rem;
+  }
+
+  .option:hover {
+    border-color: var(--primary);
+    background: #eef2ff;
+  }
+
+  .option input { margin-right: 12px; }
+
+  /* ACTA */
+  .acta {
+    background: white;
+    border: 3px double var(--dark);
+    padding: 35px;
+    margin: 20px 0;
+    border-radius: 10px;
+  }
+
+  .acta-header {
+    text-align: center;
+    border-bottom: 2px solid var(--dark);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+
+  .acta-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  .acta-field {
+    border-bottom: 1px solid var(--dark);
+    padding: 6px 0;
+  }
+
+  .acta-field label {
+    font-weight: bold;
+    display: block;
+    font-size: 0.85rem;
+    color: var(--gray);
+  }
+
+  .grade-display {
+    text-align: center;
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: var(--primary);
+    margin: 25px 0;
+    padding: 18px;
+    background: linear-gradient(135deg, #eef2ff 0%, #fce7f3 100%);
+    border-radius: 15px;
+  }
+
+  .signatures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 50px;
+  }
+
+  .signature-line {
+    border-top: 2px solid var(--dark);
+    padding-top: 10px;
+    text-align: center;
+    font-weight: bold;
+  }
+
+  /* BLOQUEO */
+  .blocked-alert {
+    background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+    border-radius: 12px;
+    padding: 20px;
+    margin: 20px 0;
+    border-left: 5px solid var(--danger);
+  }
+
+  .blocked-alert h3 {
+    color: var(--danger);
+    margin-bottom: 10px;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .header h1 { font-size: 1.7rem; }
+    .content { padding: 20px 15px; }
+    .tab { min-width: 110px; padding: 12px 10px; font-size: 0.85rem; }
+    .section-title { font-size: 1.4rem; }
+    .grade-display { font-size: 2.8rem; }
+    .acta { padding: 20px; }
+    .formula-box { font-size: 1.05rem; padding: 18px 12px; }
+    .example-problem { font-size: 1.1rem; }
+    .homework-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .signatures { grid-template-columns: 1fr; gap: 30px; }
+  }
+
+  @media print {
+    .tabs, .btn, .no-print { display: none !important; }
+    .tab-content { display: block !important; }
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-content">
+      <div class="institution">🏫 Unidad Educativa "Dr. Enrique Noboa Arizaga" • La Troncal</div>
+      <h1>📊 Progresiones Aritméticas</h1>
+      <div class="subtitle">Matemática • 2do Año de Bachillerato</div>
+      <div class="badges">
+        <span class="badge">📚 Módulo: Sucesiones</span>
+        <span class="badge">⏱ Tiempo: 40 Minutos</span>
+        <span class="badge">📊 20 Preguntas (10 Puntos)</span>
+        <span class="badge">📅 Semana de Estudio</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="tabs">
+    <button class="tab active" onclick="showTab('registro', this)">
+      <span class="tab-icon">📋</span>Registro
+    </button>
+    <button class="tab" onclick="showTab('teoria', this)">
+      <span class="tab-icon">📖</span>Teoría
+    </button>
+    <button class="tab" onclick="showTab('formulas', this)">
+      <span class="tab-icon">🔢</span>Fórmulas
+    </button>
+    <button class="tab" onclick="showTab('ejemplos', this)">
+      <span class="tab-icon">💡</span>Ejemplos
+    </button>
+    <button class="tab" onclick="showTab('errores', this)">
+      <span class="tab-icon">⚠️</span>Errores
+    </button>
+    <button class="tab" onclick="showTab('deber', this)">
+      <span class="tab-icon">📝</span>Deber
+    </button>
+    <button class="tab" onclick="showTab('evaluacion', this)">
+      <span class="tab-icon">✅</span>Evaluación
+    </button>
+  </nav>
+
+  <div class="content">
+
+    <!-- TAB 1: REGISTRO -->
+    <div id="registro" class="tab-content active">
+      <h2 class="section-title">📋 1. Registro del Estudiante</h2>
+      
+      <div id="form-registro">
+        <div class="intro-card">
+          <h3>¡Bienvenido a Progresiones Aritméticas! 👋</h3>
+          <p>Hoy aprenderás un tema fascinante y muy útil: <strong>las progresiones aritméticas (P.A.)</strong>. Son sucesiones de números donde cada término se obtiene <strong>sumando una cantidad fija</strong> al anterior. Las verás en los números pares (2, 4, 6, 8...), en los ahorros semanales y en muchas situaciones de la vida real.</p>
+          <p style="margin-top: 10px;">Completa tus datos personales antes de iniciar. Recuerda: solo puedes presentar la evaluación <strong>una sola vez</strong> por dispositivo.</p>
+        </div>
+        
+        <form id="studentForm" onsubmit="registerStudent(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Apellidos (Obligatorio) *</label>
+              <input type="text" class="form-control" id="apellidos" required>
+            </div>
+            <div class="form-group">
+              <label>Nombres (Obligatorio) *</label>
+              <input type="text" class="form-control" id="nombres" required>
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label>Figura Profesional *</label>
+              <select class="form-control" id="especialidad" required>
+                <option value="">-- Seleccione Especialidad --</option>
+                <option value="Informática">Informática</option>
+                <option value="Contabilidad">Contabilidad</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Curso *</label>
+              <select class="form-control" id="curso" required>
+                <option value="2do Bachillerato">2do Bachillerato</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Paralelo *</label>
+              <select class="form-control" id="paralelo" required>
+                <option value="">-- Seleccione Paralelo --</option>
+                <option value="A">Paralelo "A"</option>
+                <option value="B">Paralelo "B"</option>
+                <option value="C">Paralelo "C"</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="warning-box">
+            <div class="icon">⚠️</div>
+            <div>
+              <strong>Importante:</strong> Verifica bien tus datos antes de continuar. Una vez registrada la evaluación, no podrás volver a presentarla desde este dispositivo.
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            💾 Guardar Datos y Continuar →
+          </button>
+        </form>
+      </div>
+
+      <div id="blocked-alert" style="display:none;">
+        <div class="blocked-alert">
+          <h3>🚫 Evaluación ya registrada en este dispositivo</h3>
+          <p>El sistema ha bloqueado un nuevo intento de evaluación. Puedes continuar consultando la fundamentación teórica, los ejemplos resueltos y la lista del deber para la casa.</p>
+          <p style="margin-top: 10px;"><strong>Estudiante registrado:</strong> <span id="blocked-name"></span></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: TEORÍA -->
+    <div id="teoria" class="tab-content">
+      <h2 class="section-title">📖 Fundamentación Teórica</h2>
+
+      <div class="theory-box">
+        <h4>📌 ¿Qué es una Progresión Aritmética (P.A.)?</h4>
+        <p>Es una sucesión de números en la que la diferencia entre cualquier término y el anterior es <strong>siempre la misma constante</strong>. A esta constante se le llama <strong>diferencia</strong> y se denota con la letra <strong>d</strong>.</p>
+        <div class="formula-box">
+          <div class="formula">
+            d = a<sub>n</sub> − a<sub>n-1</sub>
+          </div>
+        </div>
+      </div>
+
+      <div class="analogia-card">
+        <h4>💡 Analogía: La Escalera o los Ahorros</h4>
+        <p>Imagina que decides ahorrar dinero. Empiezas con <strong>$10</strong> (este es tu primer término, <strong>a₁</strong>) y cada semana ahorras <strong>$5</strong> más que la anterior (esta es la diferencia, <strong>d = 5</strong>).</p>
+        <p style="margin-top: 8px;">Tus ahorros semanales serán: <strong>10, 15, 20, 25, 30...</strong></p>
+        <p style="margin-top: 8px;"><strong>¡Eso es una progresión aritmética!</strong> Siempre sumas la misma cantidad (d) para pasar al siguiente término.</p>
+      </div>
+
+      <div class="glosario-card">
+        <h4>📚 Glosario de Términos</h4>
+        <ul style="margin-left: 20px; margin-top: 10px;">
+          <li><strong>a₁</strong> : Primer término de la progresión.</li>
+          <li><strong>aₙ</strong> : Término n-ésimo (el término que está en la posición n).</li>
+          <li><strong>d</strong> : Diferencia o razón (valor que se suma a cada término).</li>
+          <li><strong>n</strong> : Número de términos o posición del término.</li>
+          <li><strong>Sₙ</strong> : Suma de los n primeros términos.</li>
+        </ul>
+      </div>
+
+      <div class="tip-box">
+        <div class="icon">💡</div>
+        <div>
+          <strong>Recuerda:</strong> El signo de la diferencia <strong>d</strong> nos dice cómo se comporta la progresión:
+          <ul style="margin-top: 8px; margin-left: 20px;">
+            <li>Si <strong>d > 0</strong>: la progresión es <strong>creciente</strong> (ej: 2, 5, 8, 11...)</li>
+            <li>Si <strong>d < 0</strong>: la progresión es <strong>decreciente</strong> (ej: 20, 17, 14, 11...)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: FÓRMULAS -->
+    <div id="formulas" class="tab-content">
+      <h2 class="section-title">🔢 Fórmulas Clave</h2>
+      <p style="margin-bottom: 20px;">Estas son las 3 fórmulas básicas que usarás siempre. ¡Aprende a identificar cuándo usar cada una!</p>
+
+      <div class="theory-box">
+        <h4>🎯 Fórmula 1: Término General (Hallar cualquier término)</h4>
+        <p>Si conoces el primer término (<strong>a₁</strong>) y la diferencia (<strong>d</strong>), puedes hallar cualquier término en la posición <strong>n</strong>:</p>
+        <div class="formula-box">
+          <div class="formula">
+            a<sub>n</sub> = a<sub>1</sub> + (n − 1)d
+          </div>
+          <div class="formula-note">Úsala cuando te pidan hallar un término específico (ej: el término 20)</div>
+        </div>
+      </div>
+
+      <div class="theory-box">
+        <h4>🎯 Fórmula 2: Suma (Conociendo el primer y el último término)</h4>
+        <p>Si conoces el primer término (<strong>a₁</strong>) y el último término (<strong>aₙ</strong>), la suma de los n términos es:</p>
+        <div class="formula-box">
+          <div class="formula">
+            S<sub>n</sub> = <span class="frac"><span class="num">n</span><span class="den">2</span></span> (a<sub>1</sub> + a<sub>n</sub>)
+          </div>
+          <div class="formula-note">Úsala cuando ya conoces el valor del último término de la suma</div>
+        </div>
+      </div>
+
+      <div class="theory-box">
+        <h4>🎯 Fórmula 3: Suma (Conociendo solo el primer término y la diferencia)</h4>
+        <p>Si no conoces el último término, pero sí la diferencia (<strong>d</strong>), usas esta fórmula:</p>
+        <div class="formula-box">
+          <div class="formula">
+            S<sub>n</sub> = <span class="frac"><span class="num">n</span><span class="den">2</span></span> [2a<sub>1</sub> + (n − 1)d]
+          </div>
+          <div class="formula-note">Úsala cuando te dan a₁, d y n, pero no te dan aₙ</div>
+        </div>
+      </div>
+
+      <div class="success-box">
+        <div class="icon">✅</div>
+        <div>
+          <strong>💡 Tip de Oro:</strong> Antes de resolver, escribe en una esquina los datos que te da el problema (a₁ = ?, d = ?, n = ?, aₙ = ?). Así sabrás exactamente qué fórmula usar.
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: EJEMPLOS -->
+    <div id="ejemplos" class="tab-content">
+      <h2 class="section-title">💡 Ejemplos Resueltos Paso a Paso</h2>
+
+      <!-- Ejemplo 1 -->
+      <div class="example">
+        <div class="example-header">
+          <div class="example-number">1</div>
+          <div class="example-title">Hallar el Término General</div>
+        </div>
+        <div class="example-problem">
+          En una P.A., a₁ = 3 y d = 4. Halla el término a₁₀.
+        </div>
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>Identificamos los datos:</strong>
+            <div class="step-math">
+              a₁ = 3, &nbsp;&nbsp; d = 4, &nbsp;&nbsp; n = 10
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>Elegimos la Fórmula 1 (Término General):</strong>
+            <div class="step-math">
+              a<sub>n</sub> = a<sub>1</sub> + (n − 1)d
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>Sustituimos y calculamos:</strong>
+            <div class="step-math">
+              a<sub>10</sub> = 3 + (10 − 1)(4)<br>
+              a<sub>10</sub> = 3 + (9)(4)<br>
+              a<sub>10</sub> = 3 + 36 = <strong>39</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <strong>Resultado final:</strong>
+            <div class="step-math" style="background: #d1fae5; border-color: var(--success);">
+              <strong>✓ a₁₀ = 39</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ejemplo 2 -->
+      <div class="example">
+        <div class="example-header">
+          <div class="example-number">2</div>
+          <div class="example-title">Hallar la Diferencia y el Primer Término</div>
+        </div>
+        <div class="example-problem">
+          En una P.A., a₃ = 12 y a₇ = 28. Halla a₁ y d.
+        </div>
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>Planteamos dos ecuaciones con la Fórmula 1:</strong>
+            <div class="step-math">
+              a₃ = a₁ + 2d = 12 &nbsp;&nbsp; → &nbsp;&nbsp; a₁ + 2d = 12<br>
+              a₇ = a₁ + 6d = 28 &nbsp;&nbsp; → &nbsp;&nbsp; a₁ + 6d = 28
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>Restamos la primera ecuación de la segunda para eliminar a₁:</strong>
+            <div class="step-math">
+              (a₁ + 6d) − (a₁ + 2d) = 28 − 12<br>
+              4d = 16<br>
+              <strong>d = 4</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>Sustituimos d en la primera ecuación:</strong>
+            <div class="step-math">
+              a₁ + 2(4) = 12<br>
+              a₁ + 8 = 12<br>
+              <strong>a₁ = 4</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <strong>Resultado final:</strong>
+            <div class="step-math" style="background: #d1fae5; border-color: var(--success);">
+              <strong>✓ a₁ = 4 &nbsp; y &nbsp; d = 4</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ejemplo 3 -->
+      <div class="example">
+        <div class="example-header">
+          <div class="example-number">3</div>
+          <div class="example-title">Suma usando la Fórmula 2</div>
+        </div>
+        <div class="example-problem">
+          Halla la suma de los 10 primeros términos de la P.A. si a₁ = 2 y a₁₀ = 20.
+        </div>
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>Identificamos los datos:</strong>
+            <div class="step-math">
+              a₁ = 2, &nbsp;&nbsp; a₁₀ = 20, &nbsp;&nbsp; n = 10
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>Elegimos la Fórmula 2 (tenemos a₁ y aₙ):</strong>
+            <div class="step-math">
+              S<sub>n</sub> = <span class="frac"><span class="num">n</span><span class="den">2</span></span> (a<sub>1</sub> + a<sub>n</sub>)
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>Sustituimos y calculamos:</strong>
+            <div class="step-math">
+              S<sub>10</sub> = <span class="frac"><span class="num">10</span><span class="den">2</span></span> (2 + 20)<br>
+              S<sub>10</sub> = 5 × 22 = <strong>110</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <strong>Resultado final:</strong>
+            <div class="step-math" style="background: #d1fae5; border-color: var(--success);">
+              <strong>✓ S₁₀ = 110</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ejemplo 4 -->
+      <div class="example">
+        <div class="example-header">
+          <div class="example-number">4</div>
+          <div class="example-title">Suma usando la Fórmula 3</div>
+        </div>
+        <div class="example-problem">
+          Halla la suma de los 15 primeros términos de la P.A.: 5, 8, 11, 14, ...
+        </div>
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>Identificamos los datos:</strong>
+            <div class="step-math">
+              a₁ = 5<br>
+              d = 8 − 5 = 3<br>
+              n = 15
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>Elegimos la Fórmula 3 (no tenemos aₙ):</strong>
+            <div class="step-math">
+              S<sub>n</sub> = <span class="frac"><span class="num">n</span><span class="den">2</span></span> [2a<sub>1</sub> + (n − 1)d]
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>Sustituimos y calculamos:</strong>
+            <div class="step-math">
+              S<sub>15</sub> = <span class="frac"><span class="num">15</span><span class="den">2</span></span> [2(5) + (15 − 1)(3)]<br>
+              S<sub>15</sub> = 7.5 [10 + (14)(3)]<br>
+              S<sub>15</sub> = 7.5 [10 + 42]<br>
+              S<sub>15</sub> = 7.5 × 52 = <strong>390</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <strong>Resultado final:</strong>
+            <div class="step-math" style="background: #d1fae5; border-color: var(--success);">
+              <strong>✓ S₁₅ = 390</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ejemplo 5 -->
+      <div class="example">
+        <div class="example-header">
+          <div class="example-number">5</div>
+          <div class="example-title">Problema de la Vida Real</div>
+        </div>
+        <div class="example-problem">
+          Un teatro tiene 20 filas de asientos. La primera fila tiene 15 asientos y cada fila siguiente tiene 2 asientos más que la anterior. ¿Cuántos asientos hay en total?
+        </div>
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <strong>Identificamos los datos del problema:</strong>
+            <div class="step-math">
+              a₁ = 15 (asientos en la fila 1)<br>
+              d = 2 (asientos que aumentan por fila)<br>
+              n = 20 (filas totales)
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <strong>Usamos la Fórmula 3 para hallar la suma total:</strong>
+            <div class="step-math">
+              S<sub>20</sub> = <span class="frac"><span class="num">20</span><span class="den">2</span></span> [2(15) + (20 − 1)(2)]
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <strong>Calculamos:</strong>
+            <div class="step-math">
+              S<sub>20</sub> = 10 [30 + (19)(2)]<br>
+              S<sub>20</sub> = 10 [30 + 38]<br>
+              S<sub>20</sub> = 10 × 68 = <strong>680</strong>
+            </div>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <strong>Resultado final:</strong>
+            <div class="step-math" style="background: #d1fae5; border-color: var(--success);">
+              <strong>✓ El teatro tiene 680 asientos en total.</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: ERRORES -->
+    <div id="errores" class="tab-content">
+      <h2 class="section-title">⚠️ Errores Comunes y Tips</h2>
+
+      <div class="error-box">
+        <div class="icon">❌</div>
+        <div>
+          <strong>Error #1: Confundir n con la posición</strong>
+          <p style="margin-top: 8px;">Si te piden el "quinto término", entonces <strong>n = 5</strong>. No uses n = 4. La posición es exactamente el valor de n.</p>
+        </div>
+      </div>
+
+      <div class="error-box">
+        <div class="icon">❌</div>
+        <div>
+          <strong>Error #2: Calcular mal la diferencia d</strong>
+          <p style="margin-top: 8px;">La diferencia es <strong>siempre</strong> el término posterior menos el anterior. No al revés.</p>
+          <div class="step-math" style="background: #fee2e2; border-color: var(--danger);">
+            ❌ d = a₁ − a₂ &nbsp;&nbsp;|&nbsp;&nbsp; ✓ d = a₂ − a₁
+          </div>
+        </div>
+      </div>
+
+      <div class="error-box">
+        <div class="icon">❌</div>
+        <div>
+          <strong>Error #3: Usar la fórmula de suma incorrecta</strong>
+          <p style="margin-top: 8px;">Si el problema no te da el último término (aₙ), <strong>no puedes usar la Fórmula 2</strong>. Debes usar la Fórmula 3 o primero calcular aₙ con la Fórmula 1.</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="icon">✅</div>
+        <div>
+          <strong>Tip #1: Haz un "mini diagrama" de datos</strong>
+          <p style="margin-top: 8px;">Antes de empezar, escribe en una esquina: a₁ = ?, d = ?, n = ?, aₙ = ?, Sₙ = ?. Rellena los que te dan y verás claramente qué fórmula usar.</p>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="icon">✅</div>
+        <div>
+          <strong>Tip #2: Verifica tu respuesta</strong>
+          <p style="margin-top: 8px;">Si hallaste a₁₀ = 39, verifica rápidamente: a₁=3, a₂=7, a₃=11... a₁₀=39. ¡Toma 10 segundos y te salva de errores tontos!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: DEBER -->
+    <div id="deber" class="tab-content">
+      <h2 class="section-title">📝 Deber para la Casa (25 Ejercicios)</h2>
+      
+      <div class="warning-box">
+        <div class="icon">📋</div>
+        <div>
+          <strong>Instrucciones:</strong> Copia en tu cuaderno de Matemática los siguientes 25 ejercicios. Aplica las fórmulas de término general y suma. Muestra todo el procedimiento, identifica los datos antes de empezar y <strong>no olvides verificar tus resultados</strong>.
+        </div>
+      </div>
+
+      <!-- NIVEL BÁSICO -->
+      <div class="homework-section">
+        <h3 class="section-subtitle" style="margin-top: 0;">🔢 Nivel Básico (Término General y Diferencia)</h3>
+        <div class="homework-grid">
+          <div class="homework-item"><div class="homework-number">1</div>Halla d y a₁₀ en: 3, 7, 11, 15, ...</div>
+          <div class="homework-item"><div class="homework-number">2</div>Halla d y a₁₂ en: 10, 7, 4, 1, ...</div>
+          <div class="homework-item"><div class="homework-number">3</div>Halla d y a₈ en: −5, −2, 1, 4, ...</div>
+          <div class="homework-item"><div class="homework-number">4</div>Halla d y a₁₅ en: ½, 1, 3/2, 2, ...</div>
+          <div class="homework-item"><div class="homework-number">5</div>Halla d y a₂₀ en: 2, 2.5, 3, 3.5, ...</div>
+        </div>
+      </div>
+
+      <!-- NIVEL INTERMEDIO -->
+      <div class="homework-section">
+        <h3 class="section-subtitle" style="margin-top: 0;">🔢 Nivel Intermedio (Suma de Términos)</h3>
+        <div class="homework-grid">
+          <div class="homework-item"><div class="homework-number">6</div>Calcula S₁₅ en: 5, 8, 11, 14, ...</div>
+          <div class="homework-item"><div class="homework-number">7</div>Calcula S₂₀ en: 100, 95, 90, 85, ...</div>
+          <div class="homework-item"><div class="homework-number">8</div>Calcula S₁₂ en: −3, 1, 5, 9, ...</div>
+          <div class="homework-item"><div class="homework-number">9</div>Calcula S₈ en: ¼, ½, ¾, 1, ...</div>
+          <div class="homework-item"><div class="homework-number">10</div>Calcula la suma de los 25 primeros números naturales.</div>
+        </div>
+      </div>
+
+      <!-- NIVEL AVANZADO -->
+      <div class="homework-section">
+        <h3 class="section-subtitle" style="margin-top: 0;">🔢 Nivel Avanzado (Problemas Aplicados)</h3>
+        <div class="homework-grid">
+          <div class="homework-item"><div class="homework-number">11</div>El tercer término es 12 y el séptimo es 28. Halla a₁ y d.</div>
+          <div class="homework-item"><div class="homework-number">12</div>En una P.A., a₅ = 20 y a₁₀ = 40. Halla el término general.</div>
+          <div class="homework-item"><div class="homework-number">13</div>La suma de los 6 primeros términos es 42 y d = 2. Halla a₁.</div>
+          <div class="homework-item"><div class="homework-number">14</div>Halla la suma de todos los números pares entre 1 y 100.</div>
+          <div class="homework-item"><div class="homework-number">15</div>Halla la suma de todos los múltiplos de 7 entre 1 y 200.</div>
+        </div>
+      </div>
+
+      <!-- NIVEL EXPERTO -->
+      <div class="homework-section">
+        <h3 class="section-subtitle" style="margin-top: 0;">🔢 Nivel Experto (Desafíos)</h3>
+        <div class="homework-grid">
+          <div class="homework-item"><div class="homework-number">16</div>En una P.A., S₅ = 35 y S₁₀ = 120. Halla a₁ y d.</div>
+          <div class="homework-item"><div class="homework-number">17</div>Los términos de una P.A. son: x−2, 2x+1, 5x−4. Halla x y d.</div>
+          <div class="homework-item"><div class="homework-number">18</div>Halla la suma de los 50 primeros términos si aₙ = 3n − 2.</div>
+          <div class="homework-item"><div class="homework-number">19</div>Demuestra que la suma de los n primeros números impares es n².</div>
+          <div class="homework-item"><div class="homework-number">20</div>Un teatro tiene 20 filas. La primera tiene 15 asientos y cada fila tiene 2 más. ¿Total de asientos?</div>
+          <div class="homework-item"><div class="homework-number">21</div>Halla la suma: −1/3 − 7/12 − ... − 19/12</div>
+          <div class="homework-item"><div class="homework-number">22</div>Halla la suma: 0,8 + 1,921 + ... + 143,615</div>
+          <div class="homework-item"><div class="homework-number">23</div>Halla la suma: 51,32 + 50,07 + ... + 38,82</div>
+          <div class="homework-item"><div class="homework-number">24</div>En una P.A., a₁ = −80 y S₁₀ = −575. Halla el término general.</div>
+          <div class="homework-item"><div class="homework-number">25</div>En una P.A., a₅ = −19/12 y a₁₀ = −17/6. Halla a₁ y los términos entre a₅ y a₁₀.</div>
+        </div>
+      </div>
+
+      <div class="tip-box">
+        <div class="icon">💪</div>
+        <div>
+          <strong>¡Reto adicional!</strong> Al terminar, verifica al menos 5 respuestas sustituyendo los valores en las fórmulas. Si obtienes los resultados esperados, ¡lo hiciste perfecto!
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 7: EVALUACIÓN -->
+    <div id="evaluacion" class="tab-content">
+      <h2 class="section-title">✅ Evaluación Formativa</h2>
+
+      <div id="exam-intro">
+        <div class="intro-card">
+          <h3>📝 Evaluación Formativa • Progresiones Aritméticas</h3>
+          <p><strong>20 preguntas</strong> sobre Progresiones Aritméticas. Calificado sobre <strong>10 puntos</strong> (0.5 pts c/u). Tiempo límite: <strong>40 minutos</strong>.</p>
+          <ul style="margin-top: 12px; margin-left: 20px;">
+            <li>Lee cada pregunta con atención antes de responder.</li>
+            <li>Una vez iniciado el tiempo, no se detiene.</li>
+            <li>Al finalizar, se mostrará tu calificación con el desglose detallado.</li>
+            <li>Puedes imprimir el acta o descargar un comprobante.</li>
+          </ul>
+        </div>
+
+        <div id="student-info-display" style="display:none;">
+          <div class="success-box">
+            <div class="icon">✅</div>
+            <div>
+              <strong>Datos registrados:</strong><br>
+              <span id="info-student"></span>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="startExam()">
+            🚀 Iniciar Evaluación (20 Preguntas • 10 Puntos • 40:00)
+          </button>
+        </div>
+
+        <div id="no-student-warning" class="blocked-alert" style="display:none;">
+          <h3>⚠️ Debes registrarte primero</h3>
+          <p>Ve a la pestaña "Registro" y completa tus datos antes de iniciar la evaluación.</p>
+        </div>
+      </div>
+
+      <div id="exam-section" style="display: none;">
+        <div class="exam-header">
+          <div>
+            <strong>📝 Evaluación en Curso</strong><br>
+            <small>Estudiante: <span id="exam-student-name"></span></small>
+          </div>
+          <div class="timer" id="timer">⏱ 40:00</div>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <p style="text-align: center; margin-top: 10px; color: var(--gray);">
+          Progreso: <span id="progress-text">0/20</span> preguntas respondidas
+        </p>
+
+        <div id="questions-container"></div>
+
+        <div style="text-align: center; margin-top: 25px;">
+          <button class="btn btn-success" onclick="finishExam()">
+            ✔ Finalizar Evaluación y Registrar Calificación
+          </button>
+        </div>
+      </div>
+
+      <div id="acta-section" style="display: none;">
+        <div id="time-up-alert" style="display:none;" class="blocked-alert">
+          <h3>⏰ El tiempo límite ha finalizado</h3>
+          <p>La evaluación se calificó automáticamente con las respuestas registradas.</p>
+        </div>
+
+        <div class="acta">
+          <div class="acta-header">
+            <h2>📜 Acta Oficial de Calificación</h2>
+            <p><strong>U.E. "Dr. Enrique Noboa Arizaga"</strong></p>
+            <p>2do Año de Bachillerato • Progresiones Aritméticas</p>
+          </div>
+
+          <div class="acta-info">
+            <div class="acta-field"><label>Estudiante:</label><span id="acta-estudiante"></span></div>
+            <div class="acta-field"><label>Fecha:</label><span id="acta-fecha"></span></div>
+            <div class="acta-field"><label>Curso y Paralelo:</label><span id="acta-curso"></span></div>
+            <div class="acta-field"><label>Figura Profesional:</label><span id="acta-especialidad"></span></div>
+            <div class="acta-field"><label>Hora Inicio:</label><span id="acta-inicio"></span></div>
+            <div class="acta-field"><label>Hora Fin:</label><span id="acta-fin"></span></div>
+          </div>
+
+          <div class="grade-display">
+            <span id="final-grade">0.00</span> / 10
+          </div>
+
+          <h3 class="section-subtitle">📊 Desglose Detallado de Respuestas</h3>
+          <div id="grade-breakdown"></div>
+
+          <div class="signatures">
+            <div><div class="signature-line">Firma del Estudiante</div></div>
+            <div><div class="signature-line">Msc. Edwin Lliguipuma<br><small>Docente de Matemática</small></div></div>
+          </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 20px;" class="no-print">
+          <button class="btn btn-primary" onclick="window.print()">🖨 Imprimir Acta / Guardar PDF</button>
+          <button class="btn btn-success" onclick="downloadReceipt()">💾 Descargar Comprobante (.txt)</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ============================================================
+  // VARIABLES GLOBALES
+  // ============================================================
+  const STORAGE_KEY = "eval_progresiones_aritmeticas_2do_edwin";
+  let examStartTime;
+  let timeLeft = 40 * 60;
+  let timerInterval;
+  let studentData = {};
+
+  // ============================================================
+  // NAVEGACIÓN POR PESTAÑAS
+  // ============================================================
+  function showTab(tabId, btn) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ============================================================
+  // VERIFICAR SI YA FUE EVALUADO
+  // ============================================================
+  window.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const data = JSON.parse(saved);
+      document.getElementById('form-registro').style.display = 'none';
+      document.getElementById('blocked-alert').style.display = 'block';
+      document.getElementById('blocked-name').textContent = 
+        `${data.apellidos} ${data.nombres} - Calificación: ${data.grade}/10`;
+    }
+  });
+
+  // ============================================================
+  // REGISTRO DEL ESTUDIANTE
+  // ============================================================
+  function registerStudent(e) {
+    e.preventDefault();
+    
+    if (localStorage.getItem(STORAGE_KEY)) {
+      alert("⚠ Ya registraste una evaluación en este dispositivo.");
+      return;
+    }
+    
+    studentData = {
+      apellidos: document.getElementById('apellidos').value.trim(),
+      nombres: document.getElementById('nombres').value.trim(),
+      especialidad: document.getElementById('especialidad').value,
+      curso: document.getElementById('curso').value,
+      paralelo: document.getElementById('paralelo').value
+    };
+
+    document.getElementById('form-registro').style.display = 'none';
+    document.getElementById('student-info-display').style.display = 'block';
+    document.getElementById('info-student').innerHTML = 
+      `<strong>${studentData.apellidos} ${studentData.nombres}</strong><br>
+       ${studentData.especialidad} • ${studentData.curso} • Paralelo "${studentData.paralelo}"`;
+    
+    showTab('teoria', document.querySelectorAll('.tab')[1]);
+  }
+
+  // ============================================================
+  // PREGUNTAS DE LA EVALUACIÓN (20 preguntas)
+  // ============================================================
+  const questions = [
+    { 
+      q: '¿Cuál es la característica principal de una Progresión Aritmética?', 
+      options: [
+        'Cada término se obtiene multiplicando el anterior por una constante',
+        'La diferencia entre un término y el anterior es siempre constante (d)',
+        'Cada término es el cuadrado del anterior',
+        'La suma de todos los términos es siempre cero'
+      ], 
+      correct: 1 
+    },
+    { 
+      q: 'En la P.A. 3, 7, 11, 15, ... ¿cuál es la diferencia d?', 
+      options: ['2', '3', '4', '5'], 
+      correct: 2 
+    },
+    { 
+      q: 'En la P.A. 20, 17, 14, 11, ... ¿cuál es la diferencia d?', 
+      options: ['3', '−3', '2', '−2'], 
+      correct: 1 
+    },
+    { 
+      q: 'Si a₁ = 5 y d = 3, ¿cuál es el término a₁₀?', 
+      options: ['29', '32', '35', '38'], 
+      correct: 1 
+    },
+    { 
+      q: '¿Cuál es la fórmula correcta del término general?', 
+      options: [
+        'aₙ = a₁ + nd',
+        'aₙ = a₁ + (n−1)d',
+        'aₙ = a₁ · dⁿ⁻¹',
+        'aₙ = n · a₁ + d'
+      ], 
+      correct: 1 
+    },
+    { 
+      q: 'Si a₃ = 10 y a₅ = 16, ¿cuál es la diferencia d?', 
+      options: ['2', '3', '4', '6'], 
+      correct: 1 
+    },
+    { 
+      q: '¿Cuál es la suma de los 5 primeros términos de la P.A.: 2, 5, 8, 11, 14?', 
+      options: ['35', '40', '45', '50'], 
+      correct: 1 
+    },
+    { 
+      q: 'La fórmula Sₙ = n/2 (a₁ + aₙ) se usa cuando conocemos:', 
+      options: [
+        'El primer término y la diferencia',
+        'El primer término y el último término',
+        'Solo la diferencia y n',
+        'El último término y la diferencia'
+      ], 
+      correct: 1 
+    },
+    { 
+      q: '¿Cuál es la suma 1 + 2 + 3 + ... + 10?', 
+      options: ['45', '50', '55', '60'], 
+      correct: 2 
+    },
+    { 
+      q: 'Si a₁ = 10 y d = −2, ¿la progresión es?', 
+      options: ['Creciente', 'Decreciente', 'Constante', 'No es P.A.'], 
+      correct: 1 
+    },
+    { 
+      q: 'En una P.A., a₁ = 4 y a₇ = 22. ¿Cuál es la diferencia d?', 
+      options: ['2', '3', '4', '5'], 
+      correct: 1 
+    },
+    { 
+      q: '¿Cuál es el término general de la P.A.: 1, 4, 7, 10, ...?', 
+      options: ['aₙ = 1 + 3n', 'aₙ = 3n − 2', 'aₙ = 4n − 3', 'aₙ = 3 + n'], 
+      correct: 1 
+    },
+    { 
+      q: 'La suma de los 20 primeros números naturales es:', 
+      options: ['190', '200', '210', '220'], 
+      correct: 2 
+    },
+    { 
+      q: 'Si S₅ = 35 y a₁ = 3, ¿cuál es la diferencia d?', 
+      options: ['1', '2', '3', '4'], 
+      correct: 1 
+    },
+    { 
+      q: '¿Cuál es la suma de los 8 primeros términos de la P.A. con a₁ = 1 y d = 2?', 
+      options: ['56', '64', '72', '80'], 
+      correct: 1 
+    },
+    { 
+      q: 'Si a₂ = 7 y a₆ = 19, ¿cuál es a₁?', 
+      options: ['1', '2', '3', '4'], 
+      correct: 3 
+    },
+    { 
+      q: 'La suma de todos los números pares del 2 al 20 es:', 
+      options: ['90', '100', '110', '120'], 
+      correct: 2 
+    },
+    { 
+      q: 'En una P.A., a₁ = 100 y d = −5. ¿Cuál es a₁₀?', 
+      options: ['45', '50', '55', '60'], 
+      correct: 3 
+    },
+    { 
+      q: 'Si la suma de los 10 primeros términos es 100 y a₁ = 1, ¿cuál es d?', 
+      options: ['1', '2', '3', '4'], 
+      correct: 1 
+    },
+    { 
+      q: 'Un teatro tiene 10 filas. La primera tiene 10 asientos y cada fila tiene 2 más. ¿Total de asientos?', 
+      options: ['180', '190', '200', '210'], 
+      correct: 1 
+    }
+  ];
+
+  // ============================================================
+  // INICIAR EXAMEN
+  // ============================================================
+  function startExam() {
+    if (!studentData.apellidos) {
+      document.getElementById('no-student-warning').style.display = 'block';
+      return;
+    }
+    
+    document.getElementById('exam-intro').style.display = 'none';
+    document.getElementById('exam-section').style.display = 'block';
+    document.getElementById('exam-student-name').textContent = 
+      `${studentData.apellidos} ${studentData.nombres}`;
+
+    renderQuestions();
+    startTimer();
+    examStartTime = new Date();
+  }
+
+  // ============================================================
+  // RENDERIZAR PREGUNTAS
+  // ============================================================
+  function renderQuestions() {
+    const container = document.getElementById('questions-container');
+    container.innerHTML = '';
+    
+    questions.forEach((q, idx) => {
+      const div = document.createElement('div');
+      div.className = 'question';
+      div.innerHTML = `
+        <span class="question-number">Pregunta ${idx + 1} / 20</span>
+        <div class="question-text">${q.q}</div>
+        <div class="options">
+          ${q.options.map((opt, i) => `
+            <label class="option">
+              <input type="radio" name="q${idx}" value="${i}" onchange="updateProgress()">
+              <span>${String.fromCharCode(65 + i)}) ${opt}</span>
+            </label>
+          `).join('')}
+        </div>
+      `;
+      container.appendChild(div);
+    });
+  }
+
+  // ============================================================
+  // ACTUALIZAR PROGRESO
+  // ============================================================
+  function updateProgress() {
+    const answered = document.querySelectorAll('input[type="radio"]:checked').length;
+    const percent = (answered / questions.length) * 100;
+    document.getElementById('progress-fill').style.width = percent + '%';
+    document.getElementById('progress-text').textContent = `${answered}/${questions.length}`;
+  }
+
+  // ============================================================
+  // TEMPORIZADOR
+  // ============================================================
+  function startTimer() {
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      const timerEl = document.getElementById('timer');
+      timerEl.textContent = `⏱ ${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+      
+      if (timeLeft <= 300) timerEl.classList.add('warning');
+      
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        finishExam(true);
+      }
+    }, 1000);
+  }
+
+  // ============================================================
+  // FINALIZAR EXAMEN
+  // ============================================================
+  function finishExam(timeUp = false) {
+    clearInterval(timerInterval);
+    const endTime = new Date();
+    
+    let correct = 0;
+    let breakdown = '';
+    
+    questions.forEach((q, idx) => {
+      const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+      const userAnswer = selected ? parseInt(selected.value) : -1;
+      const isCorrect = userAnswer === q.correct;
+      if (isCorrect) correct++;
+      
+      const userText = userAnswer >= 0 ? q.options[userAnswer] : 'Sin responder';
+      const correctText = q.options[q.correct];
+      
+      breakdown += `
+        <div style="padding: 12px; margin: 8px 0; background: ${isCorrect ? '#d1fae5' : '#fee2e2'}; border-radius: 8px; border-left: 4px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+          <strong>Pregunta ${idx + 1}:</strong> ${q.q}<br>
+          <small>Tu respuesta: ${userText} 
+          ${isCorrect ? '✔ Correcta (+0.5 pts)' : '✘ Incorrecta (Correcta: ' + correctText + ')'}</small>
+        </div>
+      `;
+    });
+
+    const grade = (correct / questions.length * 10).toFixed(2);
+    
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      ...studentData,
+      grade: grade,
+      correct: correct,
+      date: endTime.toISOString(),
+      timeUp: timeUp
+    }));
+    
+    document.getElementById('exam-section').style.display = 'none';
+    document.getElementById('acta-section').style.display = 'block';
+    
+    if (timeUp) {
+      document.getElementById('time-up-alert').style.display = 'block';
+    }
+    
+    document.getElementById('acta-estudiante').textContent = 
+      `${studentData.apellidos} ${studentData.nombres}`;
+    document.getElementById('acta-fecha').textContent = 
+      endTime.toLocaleDateString('es-EC');
+    document.getElementById('acta-curso').textContent = 
+      `${studentData.curso} - Paralelo "${studentData.paralelo}"`;
+    document.getElementById('acta-especialidad').textContent = studentData.especialidad;
+    document.getElementById('acta-inicio').textContent = 
+      examStartTime.toLocaleTimeString('es-EC');
+    document.getElementById('acta-fin').textContent = 
+      endTime.toLocaleTimeString('es-EC');
+    document.getElementById('final-grade').textContent = grade;
+    document.getElementById('grade-breakdown').innerHTML = breakdown;
+    
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ============================================================
+  // DESCARGAR COMPROBANTE
+  // ============================================================
+  function downloadReceipt() {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!saved) return;
+    
+    const text = `
+========================================
+  COMPROBANTE DE EVALUACIÓN
+  U.E. "Dr. Enrique Noboa Arizaga"
+  Tema: Progresiones Aritméticas
+========================================
+
+Estudiante: ${saved.apellidos} ${saved.nombres}
+Especialidad: ${saved.especialidad}
+Curso: ${saved.curso} - Paralelo "${saved.paralelo}"
+Fecha: ${new Date(saved.date).toLocaleDateString('es-EC')}
+
+----------------------------------------
+CALIFICACIÓN OBTENIDA: ${saved.grade} / 10
+Respuestas correctas: ${saved.correct} de 20
+----------------------------------------
+
+Firma del Docente:
+Msc. Edwin Lliguipuma
+Docente de Matemática
+
+Generado el: ${new Date().toLocaleString('es-EC')}
+========================================
+    `;
+    
+    const blob = new Blob([text], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Comprobante_${saved.apellidos}_${saved.nombres}_Progresiones.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+</script>
+
+</body>
+</html>
